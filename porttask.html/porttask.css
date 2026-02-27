@@ -1,0 +1,319 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#fff;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:50px 0;
+}
+.naav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.logo {
+    width: 50px;
+    height: 50px;
+}
+.naav ul li {
+    display: inline-block;
+    list-style: none;
+    margin: 10px 20px;
+}
+.naav ul li a{
+    color: blue;
+    text-decoration: none;
+    font-size: 18px;
+    position: relative;
+}
+.naav ul li a ::after {
+    content: "";
+    width: 0;
+    height: 3px;
+    background: lightgreen;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition: 0.5s;
+
+}
+.naav ul li a :hover ::after{
+    width: 100%;
+}
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    flex:1;
+}
+
+.hero-text h4{
+    font-weight:400;
+    opacity:.8;
+}
+
+.hero-text h1{
+    font-size:50px;
+    margin:10px 0;
+}
+
+.hero-text h3{
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.hero-text span{
+    color:#00f7ff;
+}
+
+.hero-text p{
+    margin-bottom:25px;
+    max-width:500px;
+    opacity:.8;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+}
+
+
+
+.btn-primary{
+    padding:10px 25px;
+    background:#00f7ff;
+    color:#000;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-primary:hover{
+    box-shadow:0 0 20px #00f7ff;
+}
+
+.btn-outline{
+    padding:10px 25px;
+    border:2px solid #00f7ff;
+    color:#00f7ff;
+    text-decoration:none;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.btn-outline:hover{
+    background:#00f7ff;
+    color:#000;
+}
+
+.hexagon{
+    width:300px;
+    height:330px;
+    position:relative;
+    clip-path: polygon(
+        50% 0%, 100% 25%, 
+        100% 75%, 50% 100%, 
+        0% 75%, 0% 25%
+    );
+    overflow:hidden;
+}
+
+.hexagon::before{
+    content:"";
+    position:absolute;
+    inset:-5px;
+    background:linear-gradient(45deg,#00f7ff,#00ff88,#00f7ff);
+    animation:rotateGlow 4s linear infinite;
+    z-index:0;
+}
+
+.hexagon::after{
+    content:"";
+    position:absolute;
+    inset:4px;
+    background:#0f2027;
+    clip-path:inherit;
+    z-index:1;
+}
+
+.hexagon img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:2;
+    clip-path:inherit;
+}
+
+
+@keyframes rotateGlow{
+    0%{
+        transform:rotate(0deg);
+    }
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+
+
+
+
+.about{
+    margin-top:100px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.about-text{
+    flex:1;
+}
+
+.about-text h2{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.about-text span{
+    color:#00f7ff;
+}
+
+.about-text h4{
+    margin-bottom:15px;
+    opacity:.8;
+}
+
+.about-text p{
+    margin-bottom:20px;
+    max-width:500px;
+    opacity:.8;
+}
+
+
+.portfolio{
+    margin-top:100px;
+    text-align:center;
+}
+
+.portfolio h2{
+    font-size:40px;
+    margin-bottom:50px;
+}
+
+.portfolio span{
+    color:#00f7ff;
+}
+
+.portfolio-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.portfolio-item{
+    position:relative;
+    overflow:hidden;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.portfolio-item img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,247,255,0.2);
+    backdrop-filter:blur(5px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition:.5s;
+}
+
+.overlay h3{
+    color:#fff;
+    font-size:20px;
+}
+
+
+.portfolio-item:hover img{
+    transform:scale(1.1);
+}
+
+.portfolio-item:hover .overlay{
+    opacity:1;
+}
+
+
+.portfolio-item:hover{
+    box-shadow:0 0 25px #00f7ff;
+}
+
+
+@media(max-width:992px){
+
+    .hero,
+    .about{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .buttons{
+        justify-content:center;
+    }
+
+    .hero-text h1{
+        font-size:40px;
+    }
+
+    .about{
+        margin-top:60px;
+    }
+}
+
+@media(max-width:600px){
+
+    .hero-text h1{
+        font-size:32px;
+    }
+
+    .hero-text h3{
+        font-size:18px;
+    }
+
+    .hexagon{
+        width:230px;
+        height:260px;
+    }
+
+    .hexagon.small{
+        width:180px;
+        height:200px;
+    }
+}
